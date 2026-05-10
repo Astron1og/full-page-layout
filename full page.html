@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Template Areas Layout</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .page-layout {
+            display: grid;
+            min-height: 100vh; 
+            grid-template-columns: 220px 1fr 1fr 1fr;
+            grid-template-rows: 70px 1fr auto 60px;
+            grid-template-areas:
+                "header  header  header  header"
+                "nav     main    main    sidebar"
+                "nav     col-one col-two col-three"
+                "footer  footer  footer  footer";
+            
+            gap: 0; 
+        }
+        .site-header  { grid-area: header; }
+        .site-nav     { grid-area: nav; }
+        .site-main    { grid-area: main; }
+        .site-sidebar { grid-area: sidebar; }
+        .col-one      { grid-area: col-one; }
+        .col-two      { grid-area: col-two; }
+        .col-three    { grid-area: col-three; }
+        .site-footer  { grid-area: footer; }
+        .site-header {
+            background: #2c3e50;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .site-nav {
+            background: #34495e;
+            color: white;
+            padding: 24px 16px;
+        }
+
+        .site-main {
+            background: #ffffff;
+            padding: 32px;
+        }
+
+        .site-sidebar {
+            background: #f8f9fa;
+            padding: 24px;
+            border-left: 1px solid #e0e0e0;
+        }
+
+        .col-one, .col-two, .col-three {
+            padding: 24px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .col-two { background: #f5f5f5; }
+
+        .site-footer {
+            background: #2c3e50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 5. Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .page-layout {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "header"
+                    "nav"
+                    "main"
+                    "sidebar"
+                    "col-one"
+                    "col-two"
+                    "col-three"
+                    "footer";
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-layout">
+        <header class="site-header">
+            <h2>Sparkh Academy Portal</h2>
+        </header>
+
+        <nav class="site-nav">
+            <p>Dashboard</p>
+            <p>My Courses</p>
+            <p>Submissions</p>
+        </nav>
+
+        <main class="site-main">
+            <h1>Main Content Area</h1>
+            <p>This section spans two columns in the grid layout.</p>
+        </main>
+
+        <aside class="site-sidebar">
+            <h3>Sidebar</h3>
+            <p>Related links and info go here.</p>
+        </aside>
+
+        <section class="col-one">
+            <h4>Column 1</h4>
+            <p>Article or widget content.</p>
+        </section>
+
+        <section class="col-two">
+            <h4>Column 2</h4>
+            <p>Article or widget content.</p>
+        </section>
+
+        <section class="col-three">
+            <h4>Column 3</h4>
+            <p>Article or widget content.</p>
+        </section>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Student Project Portfolio</p>
+        </footer>
+    </div>
+
+</body>
+</html>
